@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise pour grd fr Brightino</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+                        background: linear-gradient(135deg, #ff0883 0%, #ccff99 100%);
+
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+  
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.39);
+            backdrop-filter: blur(12px);
+            padding: 100px;
+            border-radius: 100px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        h2 { color: #ffffff; text-shadow: 1px 1px 5px rgba(0,0,0,0.1); }
+        p { color: white; }
+
+        input {
+            padding: 12px 20px;
+            border-radius: 15px;
+            border: none;
+            width: 80%;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 15px;
+            border: none;
+            background: #ffffff;
+            color: #ff0842; 
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        #resultat {
+            margin-top: 20px;
+            color: rgb(255, 255, 255);
+            text-align: left;
+            padding: 0 5px;
+        }
+
+        .cake-img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px;
+            margin: 15px auto;
+            display: block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: bounce 2s infinite;
+        }
+
+        .word-pop {
+            display: block;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            animation: fadeIn 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .final-touch {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out forwards;
+            animation-delay: 1s; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <h2 id="titre">Alors t'es venue pour connaître l'appli en personne ? Bonne chance !</h2>
+        <p id="instruction">Yoo , peux-tu écrire ton nom ? :</p>
+        
+        <div id="ui-input">
+            <input type="text" id="nomInput" placeholder="Ton nom...">
+            <br>
+            <button onclick="verifierNom()">Confirmer</button>
+        </div>
+
+        <div id="resultat"></div>
+    </div>
+
+    <script>
+        function verifierNom() {
+            const nom = document.getElementById('nomInput').value.trim().toLowerCase();
+            const zoneResultat = document.getElementById('resultat');
+            const titre = document.getElementById('titre');
+            const inputArea = document.getElementById('ui-input');
+            const instruction = document.getElementById('instruction');
+            
+            if (nom === "bright") {
+                inputArea.style.display = "none";
+                instruction.style.display = "none";
+                titre.innerHTML = "Yooo Bossa  ! Patiente un peu... ✨";
+                
+                // Nouveau lien d'image stable (gâteau d'anniversaire)
+                zoneResultat.innerHTML = `<img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&q=80&w=500" class="cake-img" alt="Gâteau Surprise">`;
+
+                const qualifs = [
+                    "• Salut Grd fr de valeur  ! ✨",
+                    "• C'est vraiment super de savoir que t'as fêté ton anniv ! 🥳",
+                    "• Je te souhaite mes vœux les plus sincères. ❤️",
+                    "• Que cette journée soit remplie de rires, de cadeaux et de bonheur.",
+                    "• Tu mérites tout le succès du monde, c'est ta journée ! 🎂",
+                    "• Profite de chaque instant  !",
+                    "• Dommage que on a coupé courant chez nous depuis xai pk je ne te l'ai pas envoyé depuis... 🎁",
+                    ".du coup c'est ce que je reservais pour tw xa cette petite page web",
+                    ".Et aussi j'avais demandé aux filles du kartier laaa te me donner ton kado que je vais garder pour tw en attendant ton retour"
+                ];
+                
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < qualifs.length) {
+                        zoneResultat.innerHTML += `<span class='word-pop'>${qualifs[i]}</span>`;
+                        i++;
+                        document.getElementById('mainCard').scrollTop = document.getElementById('mainCard').scrollHeight;
+                    } else {
+                        clearInterval(interval);
+                        zoneResultat.innerHTML += `<div class='final-touch'>Bon, Ce n'est qu'un code j'ai fait, mais le cœur y est ! </div>`;
+                    }
+                }, 3000);
+            } 
+            else {
+                zoneResultat.innerHTML = "<p style='color: #fff;'>Désolé, c'est réservé à quelqu'un d'autre 🔒</p>";
+                setTimeout(() => { zoneResultat.innerHTML = ""; }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
